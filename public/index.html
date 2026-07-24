@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polylane EdgeSentry | Autonomous Infrastructure Investigator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Polylane <span class="gradient-text">EdgeSentry</span></h1>
+          <p class="subtitle">Autonomous Log & Trace Investigator • Powered by Cloudflare Workers</p>
+        </div>
+      </div>
+      <div class="nav-badges">
+        <span class="badge badge-edge">
+          <span class="status-dot green"></span>
+          Cloudflare Edge Runtime
+        </span>
+        <span class="badge badge-ai">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg>
+          Workers AI (Llama 3.3 70B)
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Workspace (3-Column Layout) -->
+    <main class="workspace">
+      <!-- Left Column: Telemetry & Incident Controls -->
+      <aside class="panel sidebar-panel">
+        <div class="panel-header">
+          <h2>⚡ Incident Simulation & Telemetry</h2>
+          <span class="badge badge-subtle">Target Environment</span>
+        </div>
+        <div class="panel-content">
+          <div class="section-block">
+            <label class="section-label">Select Realistic Incident Scenario</label>
+            <p class="section-desc">Switch active telemetry streams to test autonomous root-cause analysis:</p>
+            <div class="incident-list" id="incident-buttons">
+              <button class="incident-btn active" data-id="incident-1">
+                <div class="incident-title">🔴 #1: Redis Pool Exhaustion</div>
+                <div class="incident-sub">billing-gateway • HTTP 504 spike</div>
+              </button>
+              <button class="incident-btn" data-id="incident-2">
+                <div class="incident-title">🟠 #2: ReDoS Backtracking Deadlock</div>
+                <div class="incident-sub">auth-service • CPU 100% freeze</div>
+              </button>
+              <button class="incident-btn" data-id="incident-3">
+                <div class="incident-title">🟡 #3: Postgres Lock Contention</div>
+                <div class="incident-sub">inventory-db • Flash sale deadlock</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <label class="section-label">Active Symptom</label>
+            <div class="symptom-box" id="active-symptom">
+              Spike in HTTP 504 Gateway Timeouts on /api/v1/checkout. p99 latency jumped from 120ms to over 3,500ms.
+            </div>
+          </div>
+
+          <div class="section-block">
+            <label class="section-label">Microservice Architecture Topology</label>
+            <div class="topology-view" id="topology-container">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <button class="action-btn auto-investigate-btn" id="btn-auto-investigate">
+              <span>🤖 Autonomous Auto-Investigate</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Column: Agent ReAct Stream & Chat -->
+      <section class="panel main-panel">
+        <div class="panel-header">
+          <div>
+            <h2>🤖 EdgeSentry Autonomous ReAct Loop</h2>
+            <p class="panel-sub">Watch the agent reason, call diagnostic tools, and correlate commit diffs in real-time</p>
+          </div>
+          <div class="agent-status" id="agent-status-badge">
+            <span class="status-dot"></span>
+            <span id="agent-status-text">Ready to Investigate</span>
+          </div>
+        </div>
+
+        <div class="chat-feed" id="chat-feed">
+          <div class="message system-welcome">
+            <div class="welcome-icon">⚡</div>
+            <div class="welcome-text">
+              <h3>Welcome to Polylane EdgeSentry</h3>
+              <p>I am an autonomous investigation agent running entirely on <strong>Cloudflare Workers</strong>. I don't use single-shot prompts; I run an iterative <strong>ReAct tool-calling loop</strong> to inspect service topologies, query OTel traces, search structured logs, and correlate anomalies with git commits.</p>
+              <p>Click <strong>🤖 Autonomous Auto-Investigate</strong> on the left, or ask me a custom question below!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <form id="chat-form" class="chat-form">
+            <input 
+              type="text" 
+              id="user-input" 
+              class="chat-input" 
+              placeholder="Ask EdgeSentry to investigate traces, search logs, check recent commits, or explain root causes..." 
+              autocomplete="off"
+            />
+            <button type="submit" class="send-btn" id="btn-send">
+              <span>Investigate</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right Column: Live Email Outbox & Log Attachment Viewer -->
+      <aside class="panel outbox-panel">
+        <div class="panel-header">
+          <div class="outbox-title-group">
+            <h2>📬 Automated Alert Outbox</h2>
+            <span class="badge badge-mail" id="outbox-count">0 Sent</span>
+          </div>
+          <button class="icon-btn" id="btn-clear-outbox" title="Clear outbox">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        </div>
+        <div class="panel-content outbox-content">
+          <div class="outbox-desc">
+            When EdgeSentry confirms a critical root cause, it automatically calls <code>send_incident_report_email</code> to dispatch a high-level summary and attaches the full error log file (`.log`).
+          </div>
+          <div class="outbox-list" id="outbox-list">
+            <div class="empty-state">
+              <div class="empty-icon">📨</div>
+              <p>No automated incident emails sent yet.</p>
+              <span>Run an investigation to see live alert dispatching!</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
